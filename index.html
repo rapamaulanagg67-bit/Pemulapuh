@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Pembayaran DANA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .payment-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .brand-dana {
+            color: #008fef;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .info-section {
+            background-color: #f9fbfd;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .info-row {
+            margin-bottom: 10px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            font-size: 0.85rem;
+            color: #718096;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .value {
+            font-size: 1.1rem;
+            color: #1a202c;
+            font-weight: 600;
+        }
+
+        /* Tombol Utama */
+        .btn-pay {
+            width: 100%;
+            background-color: #008fef;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pay:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-pay:active {
+            transform: translateY(1px);
+        }
+
+        /* Petunjuk Tambahan */
+        .footer-note {
+            font-size: 0.75rem;
+            color: #a0aec0;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-card">
+        <div class="brand-dana">DANA</div>
+        
+        <div class="info-section">
+            <div class="info-row">
+                <span class="label">Nama / Keterangan</span>
+                <span class="value">Lip</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Nomor Telepon / ID</span>
+                <span class="value">083867468118</span>
+            </div>
+        </div>
+
+        <button class="btn-pay" id="payButton" onclick="changeColor()">Konfirmasi Pembayaran</button>
+        
+        <div class="footer-note">
+            Klik tombol di atas untuk mengubah warna secara acak.
+        </div>
+    </div>
+
+    <script>
+        function changeColor() {
+            const button = document.getElementById('payButton');
+            
+            // Menghasilkan warna hex acak
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            
+            // Menerapkan warna baru ke background tombol
+            button.style.backgroundColor = randomColor;
+        }
+    </script>
+
+</body>
+</html>
